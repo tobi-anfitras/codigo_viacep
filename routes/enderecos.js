@@ -3,7 +3,7 @@
 const express = require('express');
 const { normalizarCep, buscarCep } = require('../services/viaep');
 
-const router = express.router();
+const router = express.Router();
 
 //"banco de dados" na memoria(os dados somem quando o servidor é reiniciado)
 

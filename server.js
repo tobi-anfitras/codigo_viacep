@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path');
 const cepRoutes = require('./routes/cep');
-const ederecosRoutes = rquire('./routes/enderecos');
+const enderecosRoutes = require('./routes/enderecos');
 
 //puxa o express para dentro da variavel app para poder utilizalo
 const app = express();

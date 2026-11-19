@@ -3,7 +3,7 @@
 const express = require('express');
 const { normalizarCep, buscarCep } = require('../services/viaep');
 
-const router = express.router();
+const router = express.Router();
 
 
 //GET /api/cep/:cep -> ex : /api/cep/01001000 ou /api/cep/01001-000
