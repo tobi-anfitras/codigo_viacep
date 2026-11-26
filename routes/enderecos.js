@@ -98,21 +98,25 @@ router.post('/', async (req, res) => {
 
     // Salva os dados no PostgreSQL
     const resultado = await pool.query(
-      `INSERT INTO enderecos
-      (nome, cep, numero, complemento, logradouro, bairro, cidade, estado)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-      RETURNING *`,
-      [
-        nome,
-        cepLimpo,
-        numero,
-        complemento,
-        dadosCep.logradouro || '',
-        dadosCep.bairro || '',
-        dadosCep.cidade || dadosCep.localidade || '',
-        dadosCep.estado || dadosCep.uf || ''
-      ]
-    );
+  `INSERT INTO enderecos
+  (id, nome, cep, numero, complemento, logradouro, bairro, cidade, estado)
+  OVERRIDING SYSTEM VALUE
+  VALUES (
+    proximo_id_endereco(),
+    $1, $2, $3, $4, $5, $6, $7, $8
+  )
+  RETURNING *`,
+  [
+    nome,
+    cepLimpo,
+    numero,
+    complemento,
+    dadosCep.logradouro || '',
+    dadosCep.bairro || '',
+    dadosCep.cidade || dadosCep.localidade || '',
+    dadosCep.estado || dadosCep.uf || ''
+  ]
+);
 
     res.status(201).json(resultado.rows[0]);
 
